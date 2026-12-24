@@ -1,0 +1,16 @@
+{
+  "name": "crow-flies",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "description": "A downhill flying game in which every fork is an offer. An example of many small deals between two agents under one hold, on Crow's API.",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server/serve.js",
+    "test": "node --disable-warning=ExperimentalWarning --test",
+    "caps": "node tools/caps.js",
+    "habits": "node --disable-warning=ExperimentalWarning tools/fly-offers.js 10"
+  },
+  "dependencies": { "tweetnacl": "^1.0.3", "viem": "^2.58.15" }
+}

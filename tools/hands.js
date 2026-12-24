@@ -1,0 +1,9 @@
+// What a tool needs to fly the page's own code without a screen: a page that does nothing, and three made-up hands.
+// A hand sees a stop late (seconds), and shakes.
+// A page and a graphics card that do nothing. The flight does not notice: it only reads numbers it worked out itself.
+const gl = new Proxy({}, { get: (_, k) => (typeof k !== 'string' ? undefined : /^[A-Z][A-Z0-9_]+$/.test(k) ? 1 : k === 'getExtension' ? () => ({ loseContext() {} }) : k === 'getInternalformatParameter' ? () => [4] : k === 'getProgramParameter' || k === 'getShaderParameter' ? () => 1 : k === 'getActiveUniform' ? () => ({ name: 'x', type: 1, size: 1 }) : () => ({})) });
+const pen = new Proxy({}, { get: () => () => {}, set: () => true });
+const element = () => { const e = { className: '', textContent: '', style: {}, clientWidth: 1280, clientHeight: 800, childNodes: [], append() {}, replaceChildren() {}, remove() {}, focus() {}, setAttribute() {}, addEventListener() {}, removeEventListener() {}, getBoundingClientRect: () => ({ left: 0, top: 0, width: 1280, height: 800 }), getContext: (k) => (k === '2d' ? pen : gl), classList: { add() {}, remove() {}, toggle() {}, contains: () => false }, querySelector: () => element() }; e.lastChild = { textContent: '' }; return e; };
+Object.assign(globalThis, { HTMLCanvasElement: class {}, document: { createElement: element, createElementNS: element, addEventListener() {}, removeEventListener() {}, hidden: false, body: element(), documentElement: element(), getElementById: () => null }, window: globalThis, innerWidth: 1280, innerHeight: 800, devicePixelRatio: 1, addEventListener() {}, removeEventListener() {}, matchMedia: () => ({ matches: false }), localStorage: { getItem: () => null, setItem() {} } });
+
+export const HANDS = { steady: [.22, .08], average: [.3, .16], shaky: [.45, .35] };

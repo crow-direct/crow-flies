@@ -1,0 +1,9 @@
+// Every word of the downhill game.
+export const RIDE = {
+  cannot: 'NO FLYING HERE', needs: 'This game draws in three dimensions, and this browser cannot do that. The other game works here.',
+  title: 'Fly', money: 'money left', rate: (n) => `\u2212${n} a second`, dearer: (n) => `Flying costs ${n} a second now.`, earned: 'Earned', next: 'NEXT', no: 'NO', raise: (p) => `next +${p}%`, secs: (n) => `${n} s`, hold: 'on hold', yours: 'paid', mouse: 'Point where you want to fly.', touch: 'Drag to steer.', tilt: 'Tilt your phone to steer.', byTilt: 'Steer by tilting', byHand: 'Steer with a finger', rule: 'Fly into an offer to take it.',
+  deal: (pay) => `Pick up the message. Drop it into the yellow box. Then ${pay} is yours.`, things: ' is something in the way. A hit costs as much as 5 seconds.', refused: (p) => `You said no. The next two offers pay ${p}% more.`, missed: (m) => `Missed by ${m} m. No money.`, empty: 'Out of money', gave: 'You landed',
+  nut: 'NUT', close: 'NEAR MISS', together: 'TOGETHER', tricks: { roll: 'ROLL', loop: 'LOOP', dive: 'DIVE' }, click: 'Click for a trick. Through a stop, it pays extra.', tap: 'Tap for a trick. Through a stop, it pays extra.', shake: 'Shake your phone for a trick. Through a stop, it pays extra.', loop: 'Point up and click for a loop.', loopUp: 'Aim up for a loop.', guest: 'A wild crow. Do a trick together.',
+  pause: 'Pause', paused: 'Paused', on: 'Fly on', leave: 'Land now', sound: (on) => (on ? 'Sound: on' : 'Sound: off'),
+  end: { head: 'YOU EARNED', best: (n) => `Your best is ${n}.`, why: (r) => (!r.out ? null : r.left ? `Out of money, with ${r.left} still on hold.` : 'Out of money.'), beat: (n) => `Your new best. Before: ${n}.`, list: (r) => [`${r.paid} delivered`, ...(r.missed - (r.left ? 1 : 0) ? [`${r.missed - (r.left ? 1 : 0)} missed`] : [])], again: 'Fly again', back: 'Back' },
+};
